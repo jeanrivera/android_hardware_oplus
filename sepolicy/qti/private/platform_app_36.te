@@ -1,0 +1,10 @@
+# com.oplus.aiunit downloads engine/plugin native code into its own data
+# directory (files/Engine/*/lib*.so, files/Plugin/*/lib/*.so) and dlopen()s it,
+# and com.oneplus.gallery does the same for its AI editor libs. Observed AVC:
+#   denied { execute } ... tcontext=u:object_r:app_data_file:s0 ... app=com.oplus.aiunit
+# AOSP platform policy only sandboxes app_data_file, it never grants execute.
+# Stock grants this from system_ext policy (system_ext_sepolicy.cil:7185),
+# which AOSP's platform_app_36 does not inherit:
+#   (allow platform_app app_data_file (file (ioctl read getattr lock map execute
+#                                           open watch watch_reads execute_no_trans)))
+allow platform_app_36 app_data_file:file execute;
