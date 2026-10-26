@@ -5,6 +5,9 @@
 (typeattribute new_objects)
 (typeattributeset new_objects
   ( new_objects
+    hal_lineage_oplus_als_aidl
+    hal_lineage_oplus_als_aidl_exec
+    hal_lineage_oplus_als_aidl_service
     horae
     oplus_accesscontrol_service
     oplus_security_permission_service
@@ -14,4 +17,5 @@
     system_oplus_project_prop
     system_oplus_radio_prop
     system_oplus_touch_prop
-    vendor_persist_engineer_file))
+    vendor_persist_engineer_file
+    vendor_sensors_als_prop))
