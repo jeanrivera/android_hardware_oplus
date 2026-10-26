@@ -20,3 +20,4 @@ vendor_hal_attribute(subsys)
 attribute hal_cryptoeng;
 attribute hal_cryptoeng_client;
 attribute hal_cryptoeng_server;
+hal_attribute(lineage_oplus_als)
