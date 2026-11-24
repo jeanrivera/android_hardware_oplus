@@ -27,6 +27,17 @@ class DozeSettingsFragment :
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.doze_settings, rootKey)
 
+        val prefs = requireActivity().getSharedPreferences("doze_settings", Context.MODE_PRIVATE)
+        if (savedInstanceState == null && !prefs.getBoolean("first_help_shown", false)) {
+            AlertDialog.Builder(requireContext())
+                .setTitle(R.string.doze_settings_help_title)
+                .setMessage(R.string.doze_settings_help_text)
+                .setNegativeButton(android.R.string.ok) { _, _ ->
+                    prefs.edit().putBoolean("first_help_shown", true).apply()
+                }
+                .show()
+        }
+
         val dozeEnabled = Utils.isDozeEnabled(requireContext())
         val switchBar = findPreference<MainSwitchPreference>(Utils.DOZE_ENABLE)!!
         switchBar.onPreferenceChangeListener = this
