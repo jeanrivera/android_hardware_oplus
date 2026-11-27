@@ -106,3 +106,5 @@ type vendor_sysfs_fastcharge, fs_type, sysfs_type;
 
 # Versioning
 type vendor_proc_oplus_version, fs_type, proc_type;
+
+type oplus_mdm_feature_exec, file_type, exec_type, vendor_file_type;
