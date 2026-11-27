@@ -110,3 +110,4 @@ type vendor_proc_oplus_version, fs_type, proc_type;
 type oplus_mdm_feature_exec, file_type, exec_type, vendor_file_type;
 type hal_dvs_default_exec, file_type, exec_type, vendor_file_type;
 type hal_dolby_dvs_aidl_exec, file_type, exec_type, vendor_file_type;
+type hal_oplus_face_exec, file_type, exec_type, vendor_file_type;
