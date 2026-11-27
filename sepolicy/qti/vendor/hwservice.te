@@ -28,3 +28,5 @@ type vendor_hal_osense_hwservice, hwservice_manager_type, protected_hwservice;
 type vendor_hal_oplus_sensor_hwservice, hwservice_manager_type, protected_hwservice;
 
 type vendor_hal_charger_hwservice, hwservice_manager_type;
+
+type hal_dvs_hwservice, hwservice_manager_type;
