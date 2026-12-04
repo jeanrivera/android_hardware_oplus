@@ -97,9 +97,5 @@ ro.separate.soft                 u:object_r:system_oplus_project_prop:s0
 ro.version.confidential          u:object_r:exported_system_prop:s0
 ro.product.marketname            u:object_r:exported_system_prop:s0
 
-# WCNSS
-ro.vendor.vold.serialno                               u:object_r:vendor_vold_prop:s0
-vendor.vold.serialno                                  u:object_r:vendor_vold_prop:s0
-
 # Sensors
 vendor.sensors.als_correction.    u:object_r:vendor_sensors_als_prop:s0
