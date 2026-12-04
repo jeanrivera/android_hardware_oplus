@@ -21,3 +21,13 @@ allow hal_dolby_dms vendor_data_file:file create_file_perms;
 
 set_prop(hal_dolby_dms, vendor_dolby_vision_prop)
 get_prop(hal_dolby_dms, vendor_dolby_vision_prop)
+
+# audioserver (audio HAL) loads libswdap.so and the effect talks to the DMS
+# service for profile/DAX state. Without this it gets:
+#   avc: denied { find } for interface=vendor.dolby.hardware.dms::IDms
+#              scontext=u:r:hal_audio_default:s0
+allow hal_audio_default hal_dolby_dms_hwservice:hwservice_manager find;
+binder_call(hal_audio_default, hal_dolby_dms)
+
+# DMS calls back into the audio HAL to push DAP parameter/device updates.
+binder_call(hal_dolby_dms, hal_audio_default)
