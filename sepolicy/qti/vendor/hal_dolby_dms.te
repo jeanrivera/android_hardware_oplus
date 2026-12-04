@@ -1,0 +1,23 @@
+type hal_dolby_dms, domain;
+type hal_dolby_dms_exec, exec_type, vendor_file_type, file_type;
+type hal_dolby_dms_hwservice, hwservice_manager_type;
+
+init_daemon_domain(hal_dolby_dms)
+binder_use(hal_dolby_dms)
+
+hal_server_domain(hal_dolby_dms, vendor_hal_dolby_dms)
+add_hwservice(hal_dolby_dms, hal_dolby_dms_hwservice)
+hal_attribute_hwservice(vendor_hal_dolby_dms, hal_dolby_dms_hwservice)
+
+binder_call(vendor_hal_dolby_dms_client, vendor_hal_dolby_dms_server)
+
+# Dolby library stack (dlopen'd at runtime)
+r_dir_file(hal_dolby_dms, vendor_file)
+allow hal_dolby_dms vendor_file:file { execute execute_no_trans map };
+
+# /data/vendor/dolby - created by init.dolby.rc
+allow hal_dolby_dms vendor_data_file:dir create_dir_perms;
+allow hal_dolby_dms vendor_data_file:file create_file_perms;
+
+set_prop(hal_dolby_dms, vendor_dolby_vision_prop)
+get_prop(hal_dolby_dms, vendor_dolby_vision_prop)
