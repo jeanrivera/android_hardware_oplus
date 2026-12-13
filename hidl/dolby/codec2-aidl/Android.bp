@@ -1,0 +1,33 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "dolbycodec2-aidl",
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    init_rc: ["vendor.dolby.media.c2-aidl-service.rc"],
+    srcs: ["main.cpp"],
+    header_libs: [
+        "libcodec2_vndk_headers",
+    ],
+    shared_libs: [
+        "android.hardware.media.c2-V1-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "libc++",
+        "libcodec2_aidl",
+        "libcodec2_hal_common",
+        "libcodec2_vndk",
+        "libcutils",
+        "libdl",
+        "liblog",
+        "libutils",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+}
