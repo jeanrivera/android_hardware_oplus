@@ -27,17 +27,6 @@ public class OplusPathAdapter {
         this.mPath.addSmoothRoundRect(left, top, right, bottom, rx, ry, weight, dir);
     }
 
-    /**
-     * COUI (com.coui.appcompat.roundRect.COUIShapePath) uses this overload when it
-     * builds squircle panels, e.g. the bottom sheet in OnePlus Gallery. Without it the
-     * app dies with NoSuchMethodError on layout.
-     */
-    public void addSmoothRoundRect(RectF rect, float[] radii, Path.Direction dir, float smoothness) {
-        if (mPath != null && rect != null && radii != null && dir != null) {
-            mPath.addRoundRect(rect, radii, dir);
-        }
-    }
-
     public void addSmoothRoundRect(float left, float top, float right, float bottom, float rx, float ry, Path.Direction dir) {
         if (OplusSmoothRoundedManager.isFullyRoundedToCircle(left, top, right, bottom, rx)) {
             addSmoothRoundRect(left, top, right, bottom, rx, ry, 1.0f, dir);
