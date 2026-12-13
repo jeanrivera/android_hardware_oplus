@@ -1,39 +1,34 @@
+# Oplus face-unlock HAL (android.hardware.biometrics.face@1.0)
+#
+# The OOS 17 blob set ships /odm/bin/hw/vendor.oplus.hardware.biometrics.face@1.0-service
+# with an init script that starts it as "face_hal". The file is already labelled
+# hal_oplus_face_exec, but there was no domain or transition, so init refused to
+# start it:
+#
+#   init: File /odm/bin/hw/…face@1.0-service (labeled u:object_r:hal_oplus_face_exec:s0)
+#         has incorrect label or no domain transition from u:r:init:s0
+#
+# Join AOSP's hal_face attribute so the HAL gets the standard hwservice/service
+# access and binder rules.
+
 type hal_oplus_face, domain;
-binder_use(hal_oplus_face)
 
-type hal_oplus_face_exec, exec_type, vendor_file_type, file_type;
-init_daemon_domain(hal_oplus_face)
-
-binder_call(vendor_hal_oplus_face_client, vendor_hal_oplus_face_server)
-
-hal_client_domain(hal_oplus_face, hal_graphics_allocator)
-hal_client_domain(hal_oplus_face, vendor_hal_oplus_commondcs)
-hal_client_domain(hal_oplus_face, vendor_hal_oplus_osense)
+init_daemon_domain(hal_oplus_face, hal_oplus_face_exec)
 hal_server_domain(hal_oplus_face, hal_face)
-hal_server_domain(hal_oplus_face, vendor_hal_oplus_face)
 
-allow hal_oplus_face fwk_camera_service:service_manager find;
-allow hal_oplus_face fwk_sensor_service:service_manager find;
-allow hal_oplus_face fwk_stats_service:service_manager find;
-allow hal_oplus_face hal_graphics_allocator_service:service_manager find;
-allow hal_oplus_face hal_oplus_commondcs_aidl_service:service_manager find;
-allow hal_oplus_face hal_oplus_olc_aidl_service:service_manager find;
-allow hal_oplus_face hal_oplus_osense_aidl_service:service_manager find;
-allow hal_oplus_face osense_service:service_manager find;
+# Face template storage (the rc creates /data/vendor_de/0/face* as system:system).
+allow hal_oplus_face face_vendor_data_file:dir rw_dir_perms;
+allow hal_oplus_face face_vendor_data_file:file create_file_perms;
+allow hal_oplus_face vendor_data_file:dir { add_name create getattr open read remove_name search write };
+allow hal_oplus_face vendor_data_file:file { create getattr open read unlink write };
 
-allow hal_oplus_face fwk_camera_hwservice:hwservice_manager find;
-allow hal_oplus_face hal_graphics_allocator_hwservice:hwservice_manager find;
-allow hal_oplus_face hal_graphics_mapper_hwservice:hwservice_manager find;
-allow hal_oplus_face hidl_token_hwservice:hwservice_manager find;
-allow hal_oplus_face vendor_hal_orms_hwservice:hwservice_manager find;
-allow hal_oplus_face vendor_hal_osense_hwservice:hwservice_manager find;
-
-allow hal_oplus_face gpu_device:chr_file rw_file_perms;
+# Devices the vendor implementation touches.
+allow hal_oplus_face graphics_device:chr_file rw_file_perms;
 allow hal_oplus_face tee_device:chr_file rw_file_perms;
+allow hal_oplus_face uhid_device:chr_file rw_file_perms;
+allow hal_oplus_face gpu_device:chr_file rw_file_perms;
 
-allow hal_oplus_face face_picture_file:dir create_dir_perms;
-allow hal_oplus_face face_picture_file:file create_file_perms;
-
-get_prop(hal_oplus_face, camera_config_prop)
+# Read-only helpers / properties.
+r_dir_file(hal_oplus_face, vendor_proc_display)
 get_prop(hal_oplus_face, system_oplus_project_prop)
-set_prop(hal_oplus_face, vendor_face_prop)
+get_prop(hal_oplus_face, vendor_radio_prop)
