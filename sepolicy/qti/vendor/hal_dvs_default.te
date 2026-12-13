@@ -4,7 +4,6 @@ hwbinder_use(hal_dvs_default)
 
 hal_server_domain(hal_dvs_default, vendor_hal_dolby_dvs)
 
-type hal_dvs_default_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(hal_dvs_default)
 
 hal_client_domain(hal_dvs_default, hal_allocator)
