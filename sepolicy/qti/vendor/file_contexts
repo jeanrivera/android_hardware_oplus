@@ -239,3 +239,4 @@
 /dev/ufcs_dev                         u:object_r:wlchg_device:s0
 /dev/wlchg                            u:object_r:wlchg_device:s0
 /dev/wls_dev                          u:object_r:wlchg_device:s0
+/(odm|vendor/odm)/bin/hw/vendor\.dolby_sp\.media\.c2@1\.0-service    u:object_r:mediacodec_exec:s0
