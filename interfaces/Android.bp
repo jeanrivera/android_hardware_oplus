@@ -30,7 +30,8 @@ aidl_interface {
 
 aidl_interface {
     name: "vendor.oplus.hardware.appradioaidl",
-    proprietary: true,
+    system_ext_specific: true,
+    vendor_available: true,
     local_include_dir: "aidl",
     srcs: ["aidl/vendor/oplus/hardware/appradioaidl/*.aidl"],
     stability: "vintf",
@@ -273,7 +274,8 @@ aidl_interface {
 
 aidl_interface {
     name: "vendor.oplus.hardware.communicationcenter",
-    device_specific: true,
+    system_ext_specific: true,
+    vendor_available: true,
     local_include_dir: "aidl",
     srcs: ["aidl/vendor/oplus/hardware/communicationcenter/*.aidl"],
     stability: "vintf",
@@ -356,7 +358,8 @@ aidl_interface {
 
 aidl_interface {
     name: "vendor.oplus.hardware.ims",
-    proprietary: true,
+    system_ext_specific: true,
+    vendor_available: true,
     local_include_dir: "aidl",
     srcs: ["aidl/vendor/oplus/hardware/ims/*.aidl"],
     stability: "vintf",
@@ -710,7 +713,8 @@ aidl_interface {
 
 aidl_interface {
     name: "vendor.oplus.hardware.subsys_imsrtp",
-    device_specific: true,
+    system_ext_specific: true,
+    vendor_available: true,
     local_include_dir: "aidl",
     srcs: ["aidl/vendor/oplus/hardware/subsys_imsrtp/*.aidl"],
     stability: "vintf",
@@ -737,7 +741,8 @@ aidl_interface {
 
 aidl_interface {
     name: "vendor.oplus.hardware.subsys",
-    device_specific: true,
+    system_ext_specific: true,
+    odm_available: true,
     local_include_dir: "aidl",
     srcs: ["aidl/vendor/oplus/hardware/subsys_interface/subsys/*.aidl"],
     stability: "vintf",
@@ -777,7 +782,8 @@ aidl_interface {
 
 aidl_interface {
     name: "vendor.oplus.hardware.subsys_radio",
-    device_specific: true,
+    system_ext_specific: true,
+    odm_available: true,
     local_include_dir: "aidl",
     srcs: ["aidl/vendor/oplus/hardware/subsys_interface/subsys_radio/*.aidl"],
     stability: "vintf",
