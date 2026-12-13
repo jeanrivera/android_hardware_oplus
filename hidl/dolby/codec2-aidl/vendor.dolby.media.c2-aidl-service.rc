@@ -1,0 +1,4 @@
+service dolbycodec2-aidl /vendor/bin/hw/dolbycodec2-aidl
+    class hal
+    user mediacodec
+    group media
