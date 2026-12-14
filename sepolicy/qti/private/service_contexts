@@ -10,3 +10,8 @@ security_permission    u:object_r:oplus_security_permission_service:s0
 
 # Sensors
 vendor.lineage.oplus_als.IAreaCapture/default    u:object_r:hal_lineage_oplus_als_aidl_service:s0
+
+# Oplus linearmotor vibrator: system_server publishes "linearmotor"
+# (system/core Context.LINEARMOTOR_VIBRATOR_SERVICE); without the mapping the
+# name resolves to default_android_service and ServiceManager.addService throws.
+linearmotor    u:object_r:linearmotor_service:s0
